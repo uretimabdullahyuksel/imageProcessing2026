@@ -1,0 +1,2 @@
+TOPLAM: 1 fotoğraf - 0 OK, 1 NOK; 15 dedektör, 20 yaysız kontak
+NOK  annotated_yaysiz.jpg: S1-1: yay yok: K1; S1-2: yay yok: K1, K3, K4; S1-3: yay yok: K1; S2-1: yay yok: K3, K1; S2-2: yay yok: K1; S2-3: yay yok: K3, K1; S3-1: yay yok: K1; S3-2: yay yok: K1, K3; S4-1: yay yok: K3, K1; S4-2: yay yok: K1; S4-3: yay yok: K3, K1; S5-2: yay yok: K1, K3
