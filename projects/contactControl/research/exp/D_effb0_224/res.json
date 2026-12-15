@@ -1,0 +1,1 @@
+{"cfg": ["D_effb0_224", "effb0", "224", "12"], "val": {"n": 674, "kacan": 1, "n1": 666, "alarm": 4, "n0": 8}, "test": {"n": 130, "kacan": 0, "n1": 67, "alarm": 0, "n0": 63}, "rig": {"resim": 180, "nok_yakalanan": 179, "coklu_isaret": 5, "top1_ayni": 177, "guvenli_kacan": 0, "guvenli_alarm": 3, "guvenli_n": 146}}

@@ -1,0 +1,1211 @@
+{
+  "tarih": "2026-12-14 15:57:39",
+  "operatorAdi": "Abdullah Yüksel",
+  "model": "Standart",
+  "dizilim": "5x3",
+  "esik": 0.4,
+  "goruntu": {
+    "genislik": 2304,
+    "yukseklik": 1536
+  },
+  "dedektorler": [
+    {
+      "ad": "S1-1",
+      "satir": 1,
+      "sutun": 1,
+      "merkez": [
+        349.7,
+        380.2
+      ],
+      "yaricap": 177.5,
+      "konnektor": false,
+      "kontaklar": [
+        {
+          "no": 1,
+          "merkez": [
+            376,
+            225.1
+          ],
+          "kutu": [
+            312.4,
+            185.4,
+            127.1,
+            79.3
+          ],
+          "p_yaysiz": 0.7955,
+          "model_yaysiz": true,
+          "yaysiz": false,
+          "duzeltildi": true
+        },
+        {
+          "no": 2,
+          "merkez": [
+            493.3,
+            406.6
+          ],
+          "kutu": [
+            454.9,
+            345.2,
+            76.7,
+            122.6
+          ],
+          "p_yaysiz": 0.2564,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 3,
+          "merkez": [
+            325.2,
+            523.9
+          ],
+          "kutu": [
+            269.4,
+            485.6,
+            111.6,
+            76.6
+          ],
+          "p_yaysiz": 0.0351,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 4,
+          "merkez": [
+            203,
+            351
+          ],
+          "kutu": [
+            164.1,
+            295.4,
+            77.9,
+            111.2
+          ],
+          "p_yaysiz": 0.0253,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        }
+      ]
+    },
+    {
+      "ad": "S1-2",
+      "satir": 1,
+      "sutun": 2,
+      "merkez": [
+        781.1,
+        347
+      ],
+      "yaricap": 178.3,
+      "konnektor": false,
+      "kontaklar": [
+        {
+          "no": 1,
+          "merkez": [
+            927.6,
+            307.7
+          ],
+          "kutu": [
+            882.8,
+            246.4,
+            89.7,
+            122.7
+          ],
+          "p_yaysiz": 0.503,
+          "model_yaysiz": true,
+          "yaysiz": false,
+          "duzeltildi": true
+        },
+        {
+          "no": 2,
+          "merkez": [
+            811.3,
+            491.6
+          ],
+          "kutu": [
+            748.9,
+            447,
+            124.9,
+            89.2
+          ],
+          "p_yaysiz": 0.0487,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 3,
+          "merkez": [
+            632.5,
+            372
+          ],
+          "kutu": [
+            588.4,
+            308.7,
+            88.2,
+            126.7
+          ],
+          "p_yaysiz": 0.0421,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 4,
+          "merkez": [
+            752.5,
+            193.4
+          ],
+          "kutu": [
+            687.4,
+            150.5,
+            130.3,
+            85.8
+          ],
+          "p_yaysiz": 0.0253,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        }
+      ]
+    },
+    {
+      "ad": "S1-3",
+      "satir": 1,
+      "sutun": 3,
+      "merkez": [
+        1165.4,
+        391.2
+      ],
+      "yaricap": 179.7,
+      "konnektor": false,
+      "kontaklar": [
+        {
+          "no": 1,
+          "merkez": [
+            1318.4,
+            359.5
+          ],
+          "kutu": [
+            1279.6,
+            300.7,
+            77.5,
+            117.6
+          ],
+          "p_yaysiz": 0.3538,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 2,
+          "merkez": [
+            1189.3,
+            542.6
+          ],
+          "kutu": [
+            1132.1,
+            501.1,
+            114.4,
+            83
+          ],
+          "p_yaysiz": 0.0386,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 3,
+          "merkez": [
+            1014.9,
+            413.2
+          ],
+          "kutu": [
+            976.2,
+            352,
+            77.4,
+            122.5
+          ],
+          "p_yaysiz": 0.1386,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 4,
+          "merkez": [
+            1142,
+            235
+          ],
+          "kutu": [
+            1082.1,
+            193.3,
+            119.8,
+            83.3
+          ],
+          "p_yaysiz": 0.0239,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        }
+      ]
+    },
+    {
+      "ad": "S1-4",
+      "satir": 1,
+      "sutun": 4,
+      "merkez": [
+        1560.7,
+        349.7
+      ],
+      "yaricap": 168.1,
+      "konnektor": false,
+      "kontaklar": [
+        {
+          "no": 1,
+          "merkez": [
+            1725.3,
+            310.1
+          ],
+          "kutu": [
+            1705.3,
+            249.7,
+            39.9,
+            120.9
+          ],
+          "p_yaysiz": 0.0325,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 2,
+          "merkez": [
+            1614.1,
+            488.8
+          ],
+          "kutu": [
+            1555.8,
+            444.4,
+            116.6,
+            88.8
+          ],
+          "p_yaysiz": 0.2092,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 3,
+          "merkez": [
+            1437.6,
+            365.7
+          ],
+          "kutu": [
+            1402.2,
+            308,
+            71,
+            115.3
+          ],
+          "p_yaysiz": 0.0465,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 4,
+          "merkez": [
+            1559,
+            196.8
+          ],
+          "kutu": [
+            1498.4,
+            164.4,
+            121.3,
+            64.9
+          ],
+          "p_yaysiz": 0.0151,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        }
+      ]
+    },
+    {
+      "ad": "S1-5",
+      "satir": 1,
+      "sutun": 5,
+      "merkez": [
+        2022.5,
+        418.9
+      ],
+      "yaricap": 169.8,
+      "konnektor": false,
+      "kontaklar": [
+        {
+          "no": 1,
+          "merkez": [
+            2170.7,
+            399.7
+          ],
+          "kutu": [
+            2132.9,
+            328.9,
+            75.6,
+            141.6
+          ],
+          "p_yaysiz": 0.0233,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 2,
+          "merkez": [
+            2056.7,
+            562.9
+          ],
+          "kutu": [
+            1992.3,
+            520.6,
+            128.8,
+            84.6
+          ],
+          "p_yaysiz": 0.0418,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 3,
+          "merkez": [
+            1908.6,
+            431.1
+          ],
+          "kutu": [
+            1846.3,
+            366.9,
+            124.6,
+            128.5
+          ],
+          "p_yaysiz": 0.8918,
+          "model_yaysiz": true,
+          "yaysiz": false,
+          "duzeltildi": true
+        },
+        {
+          "no": 4,
+          "merkez": [
+            2017.9,
+            270.6
+          ],
+          "kutu": [
+            1952.5,
+            231.9,
+            130.9,
+            77.5
+          ],
+          "p_yaysiz": 0.0315,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        }
+      ]
+    },
+    {
+      "ad": "S2-1",
+      "satir": 2,
+      "sutun": 1,
+      "merkez": [
+        377.4,
+        764.5
+      ],
+      "yaricap": 170.6,
+      "konnektor": false,
+      "kontaklar": [
+        {
+          "no": 1,
+          "merkez": [
+            491.6,
+            675.4
+          ],
+          "kutu": [
+            433.5,
+            621.4,
+            116.3,
+            107.9
+          ],
+          "p_yaysiz": 0.0175,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 2,
+          "merkez": [
+            482.4,
+            881.1
+          ],
+          "kutu": [
+            428.9,
+            829,
+            107.1,
+            104.2
+          ],
+          "p_yaysiz": 0.3569,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 3,
+          "merkez": [
+            277.8,
+            868.8
+          ],
+          "kutu": [
+            229.1,
+            819.9,
+            97.3,
+            97.8
+          ],
+          "p_yaysiz": 0.0746,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 4,
+          "merkez": [
+            275.7,
+            660.8
+          ],
+          "kutu": [
+            223.4,
+            609.7,
+            104.8,
+            102.2
+          ],
+          "p_yaysiz": 0.1513,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        }
+      ]
+    },
+    {
+      "ad": "S2-2",
+      "satir": 2,
+      "sutun": 2,
+      "merkez": [
+        772.8,
+        753.4
+      ],
+      "yaricap": 174.2,
+      "konnektor": false,
+      "kontaklar": [
+        {
+          "no": 1,
+          "merkez": [
+            917.8,
+            740.7
+          ],
+          "kutu": [
+            872,
+            677.2,
+            91.6,
+            126.9
+          ],
+          "p_yaysiz": 0.1361,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 2,
+          "merkez": [
+            778.8,
+            894.7
+          ],
+          "kutu": [
+            714.2,
+            844.9,
+            129.3,
+            99.5
+          ],
+          "p_yaysiz": 0.0381,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 3,
+          "merkez": [
+            621.1,
+            755.4
+          ],
+          "kutu": [
+            580.9,
+            692.3,
+            80.5,
+            126.3
+          ],
+          "p_yaysiz": 0.0266,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 4,
+          "merkez": [
+            764.1,
+            606.2
+          ],
+          "kutu": [
+            702.6,
+            561.9,
+            123,
+            88.6
+          ],
+          "p_yaysiz": 0.0406,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        }
+      ]
+    },
+    {
+      "ad": "S2-3",
+      "satir": 2,
+      "sutun": 3,
+      "merkez": [
+        1154.3,
+        770
+      ],
+      "yaricap": 171.1,
+      "konnektor": false,
+      "kontaklar": [
+        {
+          "no": 1,
+          "merkez": [
+            1296.4,
+            723.3
+          ],
+          "kutu": [
+            1256.6,
+            666.7,
+            79.5,
+            113.3
+          ],
+          "p_yaysiz": 0.552,
+          "model_yaysiz": true,
+          "yaysiz": false,
+          "duzeltildi": true
+        },
+        {
+          "no": 2,
+          "merkez": [
+            1189.4,
+            914.2
+          ],
+          "kutu": [
+            1130,
+            871.8,
+            118.8,
+            84.8
+          ],
+          "p_yaysiz": 0.0365,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 3,
+          "merkez": [
+            1004.8,
+            806.3
+          ],
+          "kutu": [
+            966.4,
+            745.6,
+            76.8,
+            121.4
+          ],
+          "p_yaysiz": 0.0234,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 4,
+          "merkez": [
+            1108.4,
+            623.6
+          ],
+          "kutu": [
+            1051.4,
+            581.6,
+            113.9,
+            83.9
+          ],
+          "p_yaysiz": 0.2259,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        }
+      ]
+    },
+    {
+      "ad": "S2-4",
+      "satir": 2,
+      "sutun": 4,
+      "merkez": [
+        1546.9,
+        758.9
+      ],
+      "yaricap": 181.6,
+      "konnektor": false,
+      "kontaklar": [
+        {
+          "no": 1,
+          "merkez": [
+            1560.3,
+            609.4
+          ],
+          "kutu": [
+            1500.6,
+            563.5,
+            119.4,
+            91.9
+          ],
+          "p_yaysiz": 0.0517,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 2,
+          "merkez": [
+            1712.7,
+            761.8
+          ],
+          "kutu": [
+            1679.4,
+            700.7,
+            66.6,
+            122.2
+          ],
+          "p_yaysiz": 0.0257,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 3,
+          "merkez": [
+            1557.5,
+            913.6
+          ],
+          "kutu": [
+            1497.9,
+            871.9,
+            119.3,
+            83.4
+          ],
+          "p_yaysiz": 0.0359,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 4,
+          "merkez": [
+            1407.7,
+            760.5
+          ],
+          "kutu": [
+            1373.7,
+            704.4,
+            68,
+            112.2
+          ],
+          "p_yaysiz": 0.0661,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        }
+      ]
+    },
+    {
+      "ad": "S2-5",
+      "satir": 2,
+      "sutun": 5,
+      "merkez": [
+        2019.7,
+        789.4
+      ],
+      "yaricap": 177.2,
+      "konnektor": false,
+      "kontaklar": [
+        {
+          "no": 1,
+          "merkez": [
+            2142.1,
+            692.3
+          ],
+          "kutu": [
+            2078.6,
+            626.4,
+            127,
+            131.9
+          ],
+          "p_yaysiz": 0.0252,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 2,
+          "merkez": [
+            2123.2,
+            907.2
+          ],
+          "kutu": [
+            2059.4,
+            842.4,
+            127.5,
+            129.6
+          ],
+          "p_yaysiz": 0.2839,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 3,
+          "merkez": [
+            1914.1,
+            887.8
+          ],
+          "kutu": [
+            1856.4,
+            824.9,
+            115.5,
+            125.7
+          ],
+          "p_yaysiz": 0.1894,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 4,
+          "merkez": [
+            1939.5,
+            688.9
+          ],
+          "kutu": [
+            1845.5,
+            614.1,
+            188,
+            149.7
+          ],
+          "p_yaysiz": 0.0709,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        }
+      ]
+    },
+    {
+      "ad": "S3-1",
+      "satir": 3,
+      "sutun": 1,
+      "merkez": [
+        366.3,
+        1173.7
+      ],
+      "yaricap": 169.5,
+      "konnektor": false,
+      "kontaklar": [
+        {
+          "no": 1,
+          "merkez": [
+            466.3,
+            1085.8
+          ],
+          "kutu": [
+            406.5,
+            1028.6,
+            119.8,
+            114.4
+          ],
+          "p_yaysiz": 0.047,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 2,
+          "merkez": [
+            457,
+            1290.9
+          ],
+          "kutu": [
+            401.8,
+            1235.7,
+            110.2,
+            110.4
+          ],
+          "p_yaysiz": 0.0611,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 3,
+          "merkez": [
+            259.8,
+            1071.7
+          ],
+          "kutu": [
+            203.1,
+            1015.2,
+            113.6,
+            113.1
+          ],
+          "p_yaysiz": 0.0557,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        }
+      ]
+    },
+    {
+      "ad": "S3-2",
+      "satir": 3,
+      "sutun": 2,
+      "merkez": [
+        792.1,
+        1115.6
+      ],
+      "yaricap": 173.4,
+      "konnektor": false,
+      "kontaklar": [
+        {
+          "no": 1,
+          "merkez": [
+            935.5,
+            1076.5
+          ],
+          "kutu": [
+            889,
+            1013.8,
+            93.1,
+            125.4
+          ],
+          "p_yaysiz": 0.0164,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 2,
+          "merkez": [
+            826.5,
+            1256.5
+          ],
+          "kutu": [
+            761.3,
+            1206.6,
+            130.3,
+            99.7
+          ],
+          "p_yaysiz": 0.1252,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 3,
+          "merkez": [
+            649.2,
+            1150.2
+          ],
+          "kutu": [
+            601.5,
+            1082.7,
+            95.2,
+            135
+          ],
+          "p_yaysiz": 0.0282,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 4,
+          "merkez": [
+            756.6,
+            975.6
+          ],
+          "kutu": [
+            694.8,
+            926.2,
+            123.6,
+            98.8
+          ],
+          "p_yaysiz": 0.9387,
+          "model_yaysiz": true,
+          "yaysiz": false,
+          "duzeltildi": true
+        }
+      ]
+    },
+    {
+      "ad": "S3-3",
+      "satir": 3,
+      "sutun": 3,
+      "merkez": [
+        1173.7,
+        1135
+      ],
+      "yaricap": 173.4,
+      "konnektor": false,
+      "kontaklar": [
+        {
+          "no": 1,
+          "merkez": [
+            1305.6,
+            1077.1
+          ],
+          "kutu": [
+            1258.1,
+            1019.3,
+            94.9,
+            115.7
+          ],
+          "p_yaysiz": 0.8266,
+          "model_yaysiz": true,
+          "yaysiz": false,
+          "duzeltildi": true
+        },
+        {
+          "no": 2,
+          "merkez": [
+            1235.7,
+            1277.1
+          ],
+          "kutu": [
+            1178.1,
+            1228.9,
+            115.1,
+            96.4
+          ],
+          "p_yaysiz": 0.02,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 3,
+          "merkez": [
+            1038.3,
+            1207.3
+          ],
+          "kutu": [
+            984.7,
+            1138.3,
+            107.3,
+            138
+          ],
+          "p_yaysiz": 0.0237,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 4,
+          "merkez": [
+            1108.2,
+            1009
+          ],
+          "kutu": [
+            1050.5,
+            954.2,
+            115.3,
+            109.6
+          ],
+          "p_yaysiz": 0.3299,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        }
+      ]
+    },
+    {
+      "ad": "S3-4",
+      "satir": 3,
+      "sutun": 4,
+      "merkez": [
+        1599.4,
+        1129.4
+      ],
+      "yaricap": 174.5,
+      "konnektor": false,
+      "kontaklar": [
+        {
+          "no": 1,
+          "merkez": [
+            1698.4,
+            1018.7
+          ],
+          "kutu": [
+            1638,
+            960.9,
+            120.8,
+            115.6
+          ],
+          "p_yaysiz": 0.0742,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 2,
+          "merkez": [
+            1727.4,
+            1226.9
+          ],
+          "kutu": [
+            1677.3,
+            1167.5,
+            100.2,
+            118.9
+          ],
+          "p_yaysiz": 0.0297,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 3,
+          "merkez": [
+            1517,
+            1259.7
+          ],
+          "kutu": [
+            1458,
+            1202.5,
+            118,
+            114.4
+          ],
+          "p_yaysiz": 0.3784,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 4,
+          "merkez": [
+            1491.4,
+            1048.2
+          ],
+          "kutu": [
+            1442.5,
+            989.4,
+            97.8,
+            117.6
+          ],
+          "p_yaysiz": 0.4602,
+          "model_yaysiz": true,
+          "yaysiz": false,
+          "duzeltildi": true
+        }
+      ]
+    },
+    {
+      "ad": "S3-5",
+      "satir": 3,
+      "sutun": 5,
+      "merkez": [
+        2019.7,
+        1146
+      ],
+      "yaricap": 168.1,
+      "konnektor": false,
+      "kontaklar": [
+        {
+          "no": 1,
+          "merkez": [
+            2137.9,
+            1069.6
+          ],
+          "kutu": [
+            2074.5,
+            996.5,
+            126.7,
+            146.3
+          ],
+          "p_yaysiz": 0.0857,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 2,
+          "merkez": [
+            1981.5,
+            1290.4
+          ],
+          "kutu": [
+            1916.7,
+            1249.8,
+            129.7,
+            81.2
+          ],
+          "p_yaysiz": 0.6884,
+          "model_yaysiz": true,
+          "yaysiz": true,
+          "duzeltildi": false
+        },
+        {
+          "no": 3,
+          "merkez": [
+            1912.6,
+            1252.4
+          ],
+          "kutu": [
+            1848.6,
+            1182.5,
+            128,
+            139.8
+          ],
+          "p_yaysiz": 0.3817,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        },
+        {
+          "no": 4,
+          "merkez": [
+            1943.4,
+            1054.9
+          ],
+          "kutu": [
+            1859.3,
+            985.8,
+            168.1,
+            138.2
+          ],
+          "p_yaysiz": 0.0327,
+          "model_yaysiz": false,
+          "yaysiz": false,
+          "duzeltildi": false
+        }
+      ]
+    }
+  ]
+}

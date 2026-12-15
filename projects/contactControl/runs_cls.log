@@ -1,0 +1,26 @@
+train 4098 val 674
+Downloading: "https://download.pytorch.org/models/mobilenet_v3_small-047dcff4.pth" to C:\Users\abdullah.yuksel/.cache\torch\hub\checkpoints\mobilenet_v3_small-047dcff4.pth
+  0%|          | 0.00/9.83M [00:00<?, ?B/s]  4%|3         | 384k/9.83M [00:00<00:02, 3.49MB/s]  9%|8         | 896k/9.83M [00:00<00:03, 2.91MB/s] 32%|###1      | 3.12M/9.83M [00:00<00:00, 9.74MB/s] 43%|####3     | 4.25M/9.83M [00:00<00:00, 10.4MB/s] 55%|#####4    | 5.38M/9.83M [00:00<00:00, 8.65MB/s] 65%|######4   | 6.38M/9.83M [00:00<00:00, 7.51MB/s] 93%|#########2| 9.12M/9.83M [00:00<00:00, 12.4MB/s]100%|##########| 9.83M/9.83M [00:00<00:00, 10.4MB/s]
+ep 0 loss 0.5992 val_acc 0.6424
+ep 1 loss 0.2829 val_acc 0.9421
+ep 2 loss 0.2289 val_acc 0.9911
+ep 3 loss 0.1852 val_acc 0.9837
+ep 4 loss 0.1578 val_acc 0.9792
+ep 5 loss 0.1454 val_acc 0.9852
+ep 6 loss 0.1452 val_acc 0.9926
+ep 7 loss 0.1367 val_acc 0.9896
+ep 8 loss 0.1303 val_acc 0.9911
+ep 9 loss 0.1297 val_acc 0.9926
+ep 10 loss 0.1264 val_acc 0.9911
+ep 11 loss 0.1265 val_acc 0.9911
+val: n=674 dogruluk=0.9926  yaysiz kacan=2/666  yanlis alarm=3/8
+Traceback (most recent call last):
+  File "d:\git\imageProcessing\projects\contactControl\tools\train_cls.py", line 105, in <module>
+    torch.onnx.export(m, torch.zeros(1, 3, IN, IN), out + "/kontak_cls.onnx", input_names=["input"], output_names=["logits"],
+  File "D:\git\venv\Lib\site-packages\torch\onnx\__init__.py", line 286, in export
+    from torch.onnx._internal.exporter import _compat
+  File "D:\git\venv\Lib\site-packages\torch\onnx\_internal\exporter\_compat.py", line 16, in <module>
+    from torch.onnx._internal.exporter import (
+  File "D:\git\venv\Lib\site-packages\torch\onnx\_internal\exporter\_core.py", line 19, in <module>
+    import onnxscript
+ModuleNotFoundError: No module named 'onnxscript'

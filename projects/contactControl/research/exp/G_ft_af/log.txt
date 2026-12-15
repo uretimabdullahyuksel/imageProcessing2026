@@ -1,0 +1,6 @@
+  ep 0 loss 0.1375
+  ep 1 loss 0.1295
+  ep 2 loss 0.1295
+  ep 3 loss 0.1247
+{"cfg": ["G_ft_af", "mnv3l", "224", "4", "finetune", "../research/exp/F_mnv3l_final/model.pt"], "af_test": {"n": 600, "kacan": 2, "n1": 200, "alarm": 2, "n0": 400}}
+onnx yazildi

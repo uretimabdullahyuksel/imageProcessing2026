@@ -1,0 +1,23 @@
+=== v4 RNORM=1
+{'yayli': {'dedektor': 682, 'isaretli_dedektor': 9, 'kontak': 2728, 'isaretli_kontak': 10}}
+{'yayli': {'dedektor': 682, 'isaretli_dedektor': 9, 'kontak': 2728, 'isaretli_kontak': 10}, 'yaysiz': {'dedektor': 453, 'isaretli_dedektor': 453, 'kontak': 1812, 'isaretli_kontak': 1810}}
+{'yayli': {'dedektor': 682, 'isaretli_dedektor': 9, 'kontak': 2728, 'isaretli_kontak': 10}, 'yaysiz': {'dedektor': 453, 'isaretli_dedektor': 453, 'kontak': 1812, 'isaretli_kontak': 1810}, 'af_video8': {'kontak': 600, 'uyum': 596, 'kacan': 2, 'alarm': 2}}
+{"yayli": {"dedektor": 682, "isaretli_dedektor": 9, "kontak": 2728, "isaretli_kontak": 10}, "yaysiz": {"dedektor": 453, "isaretli_dedektor": 453, "kontak": 1812, "isaretli_kontak": 1810}, "af_video8": {"kontak": 600, "uyum": 596, "kacan": 2, "alarm": 2}, "rig": {"resim": 196, "nok_yakalanan": 193, "coklu_isaret": 0}}
+=== v5 RNORM=1
+{'yayli': {'dedektor': 682, 'isaretli_dedektor': 0, 'kontak': 2728, 'isaretli_kontak': 0}}
+{'yayli': {'dedektor': 682, 'isaretli_dedektor': 0, 'kontak': 2728, 'isaretli_kontak': 0}, 'yaysiz': {'dedektor': 453, 'isaretli_dedektor': 453, 'kontak': 1812, 'isaretli_kontak': 1797}}
+{'yayli': {'dedektor': 682, 'isaretli_dedektor': 0, 'kontak': 2728, 'isaretli_kontak': 0}, 'yaysiz': {'dedektor': 453, 'isaretli_dedektor': 453, 'kontak': 1812, 'isaretli_kontak': 1797}, 'af_video8': {'kontak': 600, 'uyum': 596, 'kacan': 2, 'alarm': 2}}
+{"yayli": {"dedektor": 682, "isaretli_dedektor": 0, "kontak": 2728, "isaretli_kontak": 0}, "yaysiz": {"dedektor": 453, "isaretli_dedektor": 453, "kontak": 1812, "isaretli_kontak": 1797}, "af_video8": {"kontak": 600, "uyum": 596, "kacan": 2, "alarm": 2}, "rig": {"resim": 196, "nok_yakalanan": 190, "coklu_isaret": 0}}
+=== v5 field
+154558_807.jpg 15 kontak 54 eksik_det 5 alarm 0
+154921_814.jpg 15 kontak 55 eksik_det 4 alarm 1
+155405_707.jpg 15 kontak 57 eksik_det 2 alarm 0
+155532_036.jpg 15 kontak 60 eksik_det 0 alarm 0
+155739_550.jpg 15 kontak 58 eksik_det 2 alarm 0
+160023_048_NOK.jpg 15 kontak 58 eksik_det 2 alarm 0
+160106_546_NOK.jpg 3 kontak 12 eksik_det 0 alarm 0
+160200_100_NOK.jpg 15 kontak 54 eksik_det 4 alarm 0
+160231_620_NOK.jpg 15 kontak 40 eksik_det 9 alarm 1
+161847_802_NOK.jpg 15 kontak 42 eksik_det 10 alarm 0
+154235_329_NOK.jpg 14 kontak 54 eksik_det 2 alarm 0
+TOPLAM alarm 2 / 544

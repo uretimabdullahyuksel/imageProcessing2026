@@ -1,0 +1,1 @@
+{"cfg": ["B_mnv3l_rig", "mnv3l", "224", "12", "rig"], "val": {"n": 674, "kacan": 0, "n1": 666, "alarm": 8, "n0": 8}, "test": {"n": 130, "kacan": 0, "n1": 67, "alarm": 0, "n0": 63}, "rig": {"resim": 180, "nok_yakalanan": 176, "coklu_isaret": 1, "top1_ayni": 178, "guvenli_kacan": 0, "guvenli_alarm": 0, "guvenli_n": 146}}

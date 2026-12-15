@@ -1,0 +1,7 @@
+ONCE {"field_test": {"n": 167, "kacan": 0, "n1": 0, "alarm": 46, "n0": 167}, "af_test": {"n": 600, "kacan": 2, "n1": 200, "alarm": 2, "n0": 400}, "val": {"n": 674, "kacan": 0, "n1": 666, "alarm": 3, "n0": 8}, "test": {"n": 130, "kacan": 0, "n1": 67, "alarm": 0, "n0": 63}, "sim_field": {"n": 1404, "kacan": 2, "n1": 933, "alarm": 6, "n0": 471}}
+  ep 0 loss 0.1489
+  ep 1 loss 0.1350
+  ep 2 loss 0.1285
+  ep 3 loss 0.1268
+SONRA {"field_test": {"n": 167, "kacan": 0, "n1": 0, "alarm": 2, "n0": 167}, "af_test": {"n": 600, "kacan": 2, "n1": 200, "alarm": 2, "n0": 400}, "val": {"n": 674, "kacan": 3, "n1": 666, "alarm": 3, "n0": 8}, "test": {"n": 130, "kacan": 0, "n1": 67, "alarm": 0, "n0": 63}, "sim_field": {"n": 1404, "kacan": 3, "n1": 933, "alarm": 7, "n0": 471}}
+onnx yazildi

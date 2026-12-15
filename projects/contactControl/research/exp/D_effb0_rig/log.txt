@@ -1,0 +1,53 @@
+ kat kontak1
+  ep 0 loss 0.5952
+  ep 1 loss 0.2072
+  ep 2 loss 0.1643
+  ep 3 loss 0.1496
+  ep 4 loss 0.1372
+  ep 5 loss 0.1364
+  ep 6 loss 0.1308
+  ep 7 loss 0.1245
+  ep 8 loss 0.1239
+  ep 9 loss 0.1217
+  ep 10 loss 0.1191
+  ep 11 loss 0.1208
+ kat kontak2
+  ep 0 loss 0.5803
+  ep 1 loss 0.2047
+  ep 2 loss 0.1609
+  ep 3 loss 0.1510
+  ep 4 loss 0.1393
+  ep 5 loss 0.1315
+  ep 6 loss 0.1342
+  ep 7 loss 0.1285
+  ep 8 loss 0.1235
+  ep 9 loss 0.1211
+  ep 10 loss 0.1202
+  ep 11 loss 0.1199
+ kat kontak3
+  ep 0 loss 0.6145
+  ep 1 loss 0.2134
+  ep 2 loss 0.1723
+  ep 3 loss 0.1498
+  ep 4 loss 0.1383
+  ep 5 loss 0.1459
+  ep 6 loss 0.1424
+  ep 7 loss 0.1324
+  ep 8 loss 0.1250
+  ep 9 loss 0.1233
+  ep 10 loss 0.1234
+  ep 11 loss 0.1221
+ kat kontak4
+  ep 0 loss 0.5671
+  ep 1 loss 0.1972
+  ep 2 loss 0.1603
+  ep 3 loss 0.1506
+  ep 4 loss 0.1392
+  ep 5 loss 0.1350
+  ep 6 loss 0.1278
+  ep 7 loss 0.1268
+  ep 8 loss 0.1258
+  ep 9 loss 0.1220
+  ep 10 loss 0.1212
+  ep 11 loss 0.1217
+{"cfg": ["D_effb0_rig", "effb0", "224", "12", "rig"], "val": {"n": 674, "kacan": 1, "n1": 666, "alarm": 8, "n0": 8}, "test": {"n": 130, "kacan": 0, "n1": 67, "alarm": 0, "n0": 63}, "rig": {"resim": 180, "nok_yakalanan": 178, "coklu_isaret": 3, "top1_ayni": 178, "guvenli_kacan": 0, "guvenli_alarm": 1, "guvenli_n": 146}}

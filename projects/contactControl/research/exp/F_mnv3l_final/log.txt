@@ -1,0 +1,13 @@
+  ep 0 loss 0.5263
+  ep 1 loss 0.1892
+  ep 2 loss 0.1616
+  ep 3 loss 0.1443
+  ep 4 loss 0.1355
+  ep 5 loss 0.1315
+  ep 6 loss 0.1282
+  ep 7 loss 0.1222
+  ep 8 loss 0.1213
+  ep 9 loss 0.1215
+  ep 10 loss 0.1204
+  ep 11 loss 0.1191
+onnx yazildi

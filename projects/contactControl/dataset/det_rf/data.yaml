@@ -1,0 +1,6 @@
+path: d:\git\imageProcessing\projects\contactControl\dataset\det_rf
+train: train/images
+val: val/images
+names:
+  0: kontak
+  1: konnektor

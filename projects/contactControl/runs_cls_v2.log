@@ -1,0 +1,17 @@
+train 4098 ek 108 val 674
+ep 0 loss 0.6280 val_acc 0.8264
+ep 1 loss 0.3059 val_acc 0.9555
+ep 2 loss 0.2145 val_acc 0.9733
+ep 3 loss 0.1851 val_acc 0.9807
+ep 4 loss 0.1586 val_acc 0.9659
+ep 5 loss 0.1482 val_acc 0.9822
+ep 6 loss 0.1376 val_acc 0.9807
+ep 7 loss 0.1365 val_acc 0.9896
+ep 8 loss 0.1364 val_acc 0.9866
+ep 9 loss 0.1275 val_acc 0.9881
+ep 10 loss 0.1264 val_acc 0.9881
+ep 11 loss 0.1250 val_acc 0.9896
+val: n=674 dogruluk=0.9896  yaysiz kacan=1/666  yanlis alarm=6/8
+D:\git\imageProcessing\projects\contactControl\tools\train_cls.py:115: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(m, torch.zeros(1, 3, IN, IN), out + "/kontak_cls.onnx", input_names=["input"], output_names=["logits"],
+onnx yazildi
