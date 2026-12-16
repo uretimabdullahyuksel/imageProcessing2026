@@ -51,6 +51,7 @@ Her değişiklikten sonra ikisinin aynı resimlerde aynı sonucu verdiği kontro
 | `images/kontak1..4` (196, 1080p webcam) | Düzenekte tek dedektör, her resimde tam 1 yaysız | Resimdeki en yüksek olasılıklı kontak yaysız kabul edilir. Farkı 0,6'dan küçük olanlar belirsiz sayılır, eğitime alınmaz. | Rig testi |
 | `images/af` (38 görünüm) | AF-1010D 15'li kalıp, farklı açılar ve video kareleri. Bazı kontaklar yaysız. | Aynı kontağın (satır, sütun, K) bütün görünümlerdeki çoğunluk kararı (`build_af.py`) | Eğitim. `video8` kareleri test için ayrıldı. |
 | `doc/Kontak Kontrol Sonuçları` (11 fotoğraf, 14.12.2026) | İlk saha testi: laptop kamerası, siyah detektörler, aşırı pozlama | Kullanıcıya göre hepsi yaylı (`build_field.py`) | Eğitim. 4 fotoğraf test için ayrıldı. |
+| `doc/3 kontak/yaylı`, `yaysız` (37+38, 15.12.2026) | 40xx (TFD-4030, 3 kontak) 15'li kalıp, telefon, 4000x2252. Yakın çekimler (7+10) kullanılmıyor. | Yaylı klasörü hepsi yaylı. Yaysız: ilk fotoğraf elle işaretlendi (`label_clicks.py`), diğerlerine detektör bazında SIFT ile taşındı (`propagate_labels.py` → `etiket_oneri.json`, kullanıcı kontrol etti). | `eval_k3.py` kesit + test. Test = ayrı çekim oturumları (yaysız ≥ 142522, yaylı ≥ 142802). |
 
 Üretilen kesitler (`dataset/hr/img`, `dataset/cls_all` vb.) repoda değil. Script'lerle yeniden üretilir. Etiket ve csv dosyaları repoda:
 
@@ -59,6 +60,7 @@ Her değişiklikten sonra ikisinin aynı resimlerde aynı sonucu verdiği kontro
 | `dataset/hr/meta.csv` | kalıp, tek dedektör ve rig kesitleri |
 | `meta_af.csv` | AF kalıbı kesitleri |
 | `meta_field.csv` | saha kesitleri |
+| `dataset/k3/k3_meta.csv` | 40xx (3 kontak) kesitleri (`NCONT=3 python tools/eval_k3.py models/kontak_cls.onnx dataset/k3` ile üretilir) |
 
 Eski çalışmalar (`teknim_kontak_yay*`, `yolo`): YOLO hem kontak bulup hem sınıflandırıyordu ve resmin genel görünüşünü öğrenmişti.
 Yeni resimlerde 4 kontağın hepsine aynı etiketi veriyordu; 196 resmin yaklaşık 5'inde doğruydu. Bu yüzden iki aşamalı yapıya geçildi.
@@ -97,6 +99,28 @@ Yeni resimlerde 4 kontağın hepsine aynı etiketi veriyordu; 196 resmin yaklaş
 
 v6'nın tarifiyle eğitilen ama 4 saha fotoğrafı teste ayrılan deney `H2_field`: bu 4 fotoğrafta 0 / 230 yanlış alarm.
 
+## 40xx (3 kontak) modeli, 15.12.2026
+
+**Ayrı model:** `models/kontak_cls_40xx.onnx` (`S1_final`). Uygulamada 40xx modu seçilince bu model, standart modda v6 kullanılır.
+- Neden ayrı: tek modelde 3 kontak verisinin ağırlığı artınca 4 kontaklı yaysız kalıpta kaçan artıyordu (1815 → 1795-1803 / 1820), azalınca 3 kontakta yanlış alarm (37 / 689). 40xx'in yaylı kontağı standart yaysız kontağa benziyor.
+- Tarif: v6'dan `finetune2`, `K3_W=4` (3 kontak kaynağının ağırlığı), 4 tur. `S1_k3w4` = test oturumları ayrılmış, `S1_final` = bütün veri.
+
+**Akış farkları (yalnız 40xx modunda, `NCONT=3` / `expectedContacts == 3`; standart mod değişmedi):**
+- Kırmızı parça: kutuda doygun kırmızı piksel > %3 ise kontak değil (`drop_red` / `DropRed`, tüm görüntü taramasında da).
+- Komşu kontağı: her kontak, merkezine yarıçapa oranla en yakın dedektöre ait (sık dizili kalıpta komşunun kontağı sahte "4 KONTAK" veriyordu).
+- 40xx gövdesinde 90° aralıklı 4 yuva var, 3'ü kullanılır. 3'ten fazla kutu varsa: 4'ü kare düzen kuruyorsa gerçek fazla kontak ("FAZLA KONTAK"), değilse 90° düzenine uyan en güvenli 3'lü (`fit_40xx` / `Fit40xx`).
+
+| 40xx test oturumları (eğitimde yok), tam akış | v6 | S1 |
+|---|---|---|
+| Yaysız kontak yakalanan | 96 / 119 | **119 / 119** |
+| Yaysızlı dedektöre NOK | 96 / 105 | **105 / 105** |
+| Yaylı kontak yanlış alarm | 15 / 689 | **4 / 686** |
+| Tam yaylı dedektöre yanlış NOK | 6 / 163 | **1 / 160** |
+
+C# (`--toplu <klasör> 5 3 <csv> 3`), tüm tam kalıp fotoğrafları, son model: 472 / 472 yaysız yakalandı, 453 yaylı dedektörde 6 yanlış NOK, 855 dedektörün 839'unda 3 kontak (12'sinde 2 = "?"). Python ile 58 fotoğrafın 56'sı aynı.
+
+**Açık:** test fotoğrafları eğitimle aynı 15 detektör (farklı oturum/açı). Sahadan farklı 40xx detektörlerle ve saha kamerasıyla doğrulanmalı.
+
 **Açık eksik:** sahada yaysız örnek yok. Modelin saha kamerasında yaysızı yakaladığı henüz gerçek fotoğrafla ölçülmedi.
 
 Hız: tam bulunan kalıpta yaklaşık 3 saniye. Kontaktan konumlama çalışırsa yaklaşık 6 saniye (C#, 8 çekirdekli laptop).
@@ -128,7 +152,7 @@ Hız: tam bulunan kalıpta yaklaşık 3 saniye. Kontaktan konumlama çalışırs
 
 **Öncelikler:**
 1. Sahada yaysız fotoğraflar.
-2. 40xx 15'li kalıp fotoğrafları (yaylı ve yaysız).
+2. 40xx: ilk veri 15.12.2026'da geldi (yukarıda). Farklı detektörler ve saha kamerasıyla daha fazla fotoğraf.
 3. "?" sürerse kontak bulucuyu saha fotoğraflarıyla eğitmek. Kutular mevcut bulgulardan yarı otomatik üretilebilir (`all_contacts` + kontrol).
 4. Çekim düzeni:
    - kalıbın tamamı kadrajda olmalı;

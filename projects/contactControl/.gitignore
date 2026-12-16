@@ -6,6 +6,7 @@ dataset/tek_train/
 dataset/tek_test/
 dataset/test_tek/
 dataset/det/all/images/
+dataset/k3/*.png
 # Deney ara ciktilari: benimsenen modeller models/ altinda (kontak_cls_vN.onnx, ince ayar tabani kontak_cls_vN.pt)
 research/sim_field/
 research/exp/**/*.pt

@@ -14,6 +14,7 @@ RNORM = os.environ.get("RNORM", "1") == "1"
 LOCATE = os.environ.get("LOCATE", "1") == "1"
 ALL_SCALE = float(os.environ.get("ALL_SCALE", "1.15"))   # tum goruntu taramasinda R0 carpani (buyuk = kucuk goruntu, az karo)
 ALL_ROT = tuple(int(v) for v in os.environ.get("ALL_ROT", "2"))
+NCONT = int(os.environ.get("NCONT", "4"))   # dedektor basina kontak sayisi (40xx: 4, 3 kontakli tip: 3)
 
 def layout_radius(h, w, rows, cols):
     a, b = (rows, cols) if h >= w else (cols, rows)
@@ -79,7 +80,7 @@ class Inspector:
         lg = self.cls.run(None, {self.cls.get_inputs()[0].name: x})[0]
         e = np.exp(lg - lg.max(1, keepdims=True)); return (e / e.sum(1, keepdims=True))[:, 1]
 
-    def inspect_detector(self, img, c, orig=None, sc=1.0, window=False, given=()):
+    def inspect_detector(self, img, c, orig=None, sc=1.0, window=False, given=(), others=None):
         """img: calisma olcegi (kontak bulma); orig: orijinal resim (siniflandirici kesiti), sc = img/orig olcegi."""
         if orig is None: orig = img
         x, y, r = c
@@ -87,6 +88,7 @@ class Inspector:
         M = np.array([[s, 0, -x0 * s], [0, s, -y0 * s]], np.float32)
         sq = cv2.warpAffine(img, M, (DET_SIZE, DET_SIZE), flags=cv2.INTER_AREA, borderValue=(0, 0, 0))
         boxes = self.run_det_rot(sq)
+        if NCONT == 3: boxes = drop_red(sq, boxes)
         for g in given:   # tum goruntu taramasinda bu dedektore baglanan kontaklar (calisma olceginde x1,y1,x2,y2,conf)
             boxes.append(((g[0] - x0) * s, (g[1] - y0) * s, (g[2] - x0) * s, (g[3] - y0) * s, g[4], 0))
         cons = []
@@ -102,7 +104,14 @@ class Inspector:
         if window:   # beklenen halkadan (0.72R) cok uzak/yakin kutular komsu dedektorun kontagidir
             c0 = DET_SIZE / 2; rexp = CONTACT_RATIO * r * s
             cons = [k for k in cons if 0.7 * rexp <= math.hypot((k[0] + k[2]) / 2 - c0, (k[1] + k[3]) / 2 - c0) <= 1.25 * rexp]
-        cons = cons[:4]
+        if others is not None:   # her kontak, merkezine yaricapa oranla en yakin dedektore ait (sik dizili 40xx: komsunun kontagi) - C# ile ayni
+            def owned(k):
+                px, py = ((k[0] + k[2]) / 2) / s + x0, ((k[1] + k[3]) / 2) / s + y0
+                own = math.hypot(px - x, py - y) / r
+                return all(math.hypot(px - ox, py - oy) / orr >= own for ox, oy, orr in others)
+            cons = [k for k in cons if owned(k)]
+        if NCONT == 3 and len(cons) > 3: cons = fit_40xx(cons)
+        cons = cons[:4]   # 3 kontakli tipte de 4'e kadar aranir: fazladan takilmis kontak "FAZLA KONTAK" (C# MaxContacts)
         conn = sorted([b for b in boxes if b[5] == 1], key=lambda b: -b[4])
         contacts = []
         for b in cons:
@@ -122,8 +131,9 @@ class Inspector:
         for k in contacts:
             k["rel"] = (math.atan2(k["center"][1] - y, k["center"][0] - x) - ref) % (2 * math.pi)
         for i, k in enumerate(sorted(contacts, key=lambda k: k["rel"])): k["num"] = i + 1
-        d["complete"] = len(contacts) == 4
-        d["ok"] = d["complete"] and all(k["p"] < THR for k in contacts)
+        d["complete"] = len(contacts) >= NCONT
+        d["extra"] = len(contacts) > NCONT
+        d["ok"] = len(contacts) == NCONT and all(k["p"] < THR for k in contacts)
         return d
 
     def all_contacts(self, work, R0, skip=()):
@@ -146,7 +156,9 @@ class Inspector:
                 if skip and all(covered((x0 + gx) / t, (y0 + gy) / t) for gx in span(x0, xs) for gy in span(y0, ys)): continue
                 tile = np.zeros((DET_SIZE, DET_SIZE, 3), np.uint8); part = big[max(0, y0):y0 + DET_SIZE, max(0, x0):x0 + DET_SIZE]
                 tile[:part.shape[0], :part.shape[1]] = part
-                for b in (self.run_det_rot(tile, ALL_ROT)):
+                tb = self.run_det_rot(tile, ALL_ROT)
+                if NCONT == 3: tb = drop_red(tile, tb)
+                for b in tb:
                     if b[5] != 0: continue
                     cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
                     pts.append(((cx + x0) / t, (cy + y0) / t, b[4], (b[2] - b[0]) / t, (b[3] - b[1]) / t))
@@ -167,11 +179,12 @@ class Inspector:
         idx = [i for i in np.argsort(-C) if ok[i]]; sel = []
         for i in idx:
             if all(abs((th[i] - th[j] + math.pi) % (2 * math.pi) - math.pi) > math.pi / 3 for j in sel): sel.append(i)
-        sel = sel[:4]
-        if len(sel) >= 3:   # kontaklar ~90 derece aralikli: ardisik bosluklar 50-130 derece, eksik kontak icin bir bosluk <= 200
+        sel = sel[:NCONT]
+        if len(sel) >= 3:   # kontaklar ~360/N derece aralikli (4 kontak: bosluklar 50-130, eksik kontak icin bir bosluk <= 200)
+            nom = 360.0 / NCONT
             g = np.sort(th[sel]); gaps = np.degrees(np.diff(np.r_[g, g[0] + 2 * math.pi]))
-            big = gaps[gaps > 130]
-            if (gaps < 50).any() or len(big) > (4 - len(sel)) or (big > 200).any(): return [], 0.0
+            big = gaps[gaps > 1.45 * nom]
+            if (gaps < 0.55 * nom).any() or len(big) > (NCONT - len(sel)) or (big > 2.2 * nom).any(): return [], 0.0
         return sel, float(sum(C[i] for i in sel))
 
     def locate(self, work, rims, count, skip=()):
@@ -228,24 +241,65 @@ class Inspector:
         work = cv2.resize(img, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA) if scale < 1 else img
         rims = [(x * scale, y * scale, r * scale) for x, y, r in rims]
         n = rows * cols
-        dets = [self.inspect_detector(work, c, img, scale) for c in rims]
-        if LOCATE and n > 1 and rims and (len(dets) < n or any(len(d["contacts"]) < 4 for d in dets)):
+        dets = [self.inspect_detector(work, c, img, scale, others=rims if NCONT < 4 else None) for c in rims]
+        if LOCATE and n > 1 and rims and (len(dets) < n or any(len(d["contacts"]) < NCONT for d in dets)):
             dets = self.merge_located(work, img, scale, rims, dets, n)
         return dets, scale, work
 
     def merge_located(self, work, img, scale, rims, dets, n):
         """Hough ile 4 kontagi tam bulunan dedektorler aynen kalir; eksik/bulunamayan yerler icin kontaktan bulunan
         merkezler denenir (halka penceresiyle), cakismayan ve daha cok kontak bulan sonuc alinir."""
-        good = [d for d in dets if len(d["contacts"]) >= 4]
+        good = [d for d in dets if len(d["contacts"]) >= NCONT]
         far = lambda a, others: all(math.hypot(a["center"][0] - o["center"][0], a["center"][1] - o["center"][1]) > 0.9 * CONTACT_RATIO * (a["r"] + o["r"]) for o in others)
         # tam bulunmus dedektorlerin alani (kontak halkasinin 1.3 kati) taranmaz, kontaklari oylamaya girmez
         skip = [(d["center"][0], d["center"][1], 1.3 * float(np.median([math.hypot(k["center"][0] - d["center"][0], k["center"][1] - d["center"][1]) for k in d["contacts"]]))) for d in good]
         alt = [self.inspect_detector(work, (x, y, r), img, scale, window=True, given=g) for x, y, r, g in self.locate(work, rims, n - len(good), skip)]
         out = list(good)
-        for d in sorted(alt + [d for d in dets if len(d["contacts"]) < 4], key=lambda d: -len(d["contacts"])):
+        for d in sorted(alt + [d for d in dets if len(d["contacts"]) < NCONT], key=lambda d: -len(d["contacts"])):
             if len(out) >= n: break
             if far(d, out): out.append(d)
         return out
+
+def drop_red(sq, boxes, frac=0.03):
+    """40xx'in kirmizi parcasi kontak sanilabiliyor: kutudaki doygun kirmizi piksel orani > %3 ise kontak degil
+    (2026-12-15: gercek kontaklar < %2, kirmizi parca kutulari %5-30; parlak isikta %4.8 olani var). C# DropRed ile ayni."""
+    hsv = cv2.cvtColor(sq, cv2.COLOR_BGR2HSV)
+    red = ((hsv[:, :, 1] > 100) & ((hsv[:, :, 0] < 10) | (hsv[:, :, 0] > 170)))
+    out = []
+    for b in boxes:
+        if b[5] == 0:
+            x1, y1, x2, y2 = [int(max(0, min(DET_SIZE - 1, v))) for v in b[:4]]
+            if x2 > x1 and y2 > y1 and red[y1:y2, x1:x2].mean() > frac: continue
+        out.append(b)
+    return out
+
+def fit_40xx(cands):
+    """40xx: 90 derece aralikli 4 yuvanin 3'u kullanilir. 4'u kare duzen kuruyorsa (ortak merkeze esit uzak, aralar 60-120)
+    gercek fazla kontak, kalir; yoksa 90 derece duzenine uyan (iki komsu + bir karsi) en guvenli 3'lu; o da yoksa ilk 3.
+    Merkez kontaklardan bulunur. C# Fit40xx ile ayni. cands guvene gore sirali kutular (x1,y1,x2,y2,conf,cls)."""
+    from itertools import combinations
+    c = cands[:6]; P = [((k[0] + k[2]) / 2, (k[1] + k[3]) / 2) for k in c]
+    def square(ix):
+        mx = sum(P[i][0] for i in ix) / 4; my = sum(P[i][1] for i in ix) / 4
+        ds = [math.hypot(P[i][0] - mx, P[i][1] - my) for i in ix]; md = sum(ds) / 4
+        if md <= 0 or any(abs(v / md - 1) > 0.2 for v in ds): return False
+        th = sorted(math.degrees(math.atan2(P[i][1] - my, P[i][0] - mx)) for i in ix)
+        gaps = [th[1] - th[0], th[2] - th[1], th[3] - th[2], th[0] + 360 - th[3]]
+        return all(60 <= g <= 120 for g in gaps)
+    def tri90(ix):
+        best, bi, bj = max((math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]), i, j) for i, j in combinations(ix, 2))
+        k = [i for i in ix if i not in (bi, bj)][0]
+        mx, my = (P[bi][0] + P[bj][0]) / 2, (P[bi][1] + P[bj][1]) / 2
+        if best <= 0 or abs(math.hypot(P[k][0] - mx, P[k][1] - my) / (best / 2) - 1) > 0.2: return False
+        a = math.hypot(P[k][0] - P[bi][0], P[k][1] - P[bi][1]); b = math.hypot(P[k][0] - P[bj][0], P[k][1] - P[bj][1])
+        return abs(a - b) / ((a + b) / 2) < 0.25
+    conf = lambda ix: sum(c[i][4] for i in ix)
+    pick = lambda ix: sorted([c[i] for i in ix], key=lambda b: -b[4])
+    if len(c) >= 4:
+        sq = [ix for ix in combinations(range(len(c)), 4) if square(ix)]
+        if sq: return pick(max(sq, key=conf))
+    tr = [ix for ix in combinations(range(len(c)), 3) if tri90(ix)]
+    return pick(max(tr, key=conf)) if tr else c[:3]
 
 def iou(a, b):
     ix = max(0, min(a[2], b[2]) - max(a[0], b[0])); iy = max(0, min(a[3], b[3]) - max(a[1], b[1]))

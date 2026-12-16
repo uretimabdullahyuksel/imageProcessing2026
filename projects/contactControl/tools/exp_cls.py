@@ -30,6 +30,10 @@ def load():
         for r in csv.DictReader(open(fd, encoding="utf-8")):
             r["label"] = int(r["label"]); r["path"] = ROOT + "/dataset/hr/" + r["file"]
             r["split"] = "field_test" if r["group"] in TEST else "field"; rows.append(r)
+    k3 = ROOT + "/dataset/k3/k3_meta.csv"   # 3 kontakli tip, 2026-12-15 telefon (eval_k3.py); test = ayri cekim oturumlari
+    if os.path.exists(k3):
+        for r in csv.DictReader(open(k3, encoding="utf-8")):
+            r["label"] = int(r["label"]); r["path"] = ROOT + "/dataset/k3/" + r["file"]; r["src"] = "k3"; rows.append(r)
     return rows
 
 def field_like(im, rng=random):
@@ -81,7 +85,8 @@ def train(tr, prep, arch, epochs, log, base=None):
     cnt = {}
     for s, y in zip(src, ys): cnt[(s, y)] = cnt.get((s, y), 0) + 1
     fw = float(os.environ.get("FIELD_W", "1"))   # saha (hepsi yayli) kaynaginin agirlik carpani
-    w = [(fw if s == "field" else 1.0) / cnt[(s, y)] for s, y in zip(src, ys)]
+    kw = float(os.environ.get("K3_W", "1"))      # 3 kontakli tip kaynaginin agirlik carpani
+    w = [(fw if s == "field" else kw if s == "k3" else 1.0) / cnt[(s, y)] for s, y in zip(src, ys)]
     dl = DataLoader(DS(tr, prep, True), batch_size=32, sampler=WeightedRandomSampler(w, len(tr), True), num_workers=5, persistent_workers=True)
     m = make(arch)
     if base: m.load_state_dict(torch.load(base, map_location="cpu"))
@@ -124,8 +129,8 @@ if __name__ == "__main__":
     res = {"cfg": sys.argv[1:]}
     if "finetune2" in sys.argv[5:]:   # saha verisiyle ince ayar; saha testi + sahaya benzetilmis yaysiz testi
         base = sys.argv[sys.argv.index("finetune2") + 1]
-        held = {"af_test", "field_test", "val", "test"}
-        ev = {k: [r for r in rows if r["split"] == k] for k in ["field_test", "af_test", "val", "test"]}
+        held = {"af_test", "field_test", "val", "test", "k3_test"}
+        ev = {k: [r for r in rows if r["split"] == k] for k in ["field_test", "af_test", "val", "test", "k3_test"]}
         sim = [r for r in rows if r["split"] in ("af_test", "val", "test")]
         rng = random.Random(1); simd = ROOT + "/research/sim_field"; os.makedirs(simd, exist_ok=True)
         simr = []
